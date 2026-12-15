@@ -1,6 +1,6 @@
 # publish-micro-image
 Ivan Calandra
-, 2026-10-21, 14:52:06
+, 2026-12-15, 13:50:05
 
 - [Introduction](#introduction)
 - [Scale of observation](#scale-of-observation)
@@ -40,7 +40,7 @@ Ivan Calandra
 
 **Recommendations on how to publish microscope images**
 
-*The releases are available and citable on Zenodo*  
+*The releases are available and citable on Zenodo*
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7503328.svg)](https://doi.org/10.5281/zenodo.7503328)
 
 ------------------------------------------------------------------------
@@ -424,11 +424,22 @@ mathematically computed (see fig. 11.6 in [Artigas
 2011](#ref-artigas2011)) and that do not necessarily fall on the height
 of a given slice. This maximum is the value used for the height of the
 given pixel. Repeat the process for all pixels, and you get a 2.5D
-height map with a digital vertical resolution better than what the
+maximum instensity map, from which a height map can be calculated. This
+height map has a digital vertical resolution better than what the
 mecanics (drives or piezo) can achieve.
 
-Unfortunately, I do not know how to calculate the digital vertical
-resolution of a z-stack.  
+Unfortunately, I do not know how for sure to calculate the digital
+vertical resolution of a z-stack. But based on discussions with [Antony
+Borel](https://hnhp.mnhn.fr/fr/annuaire/antony-borel-6944), it seems
+that, at least in some cases (Olympus LEXT and Zeiss LSM, so maybe for
+all laser-scanning confocal microscopes?), it is calculated based on the
+number of gray levels in the maximum intensity map. The digital vertical
+resolution would be the acquired Z range divided by the number of gray
+levels in the image. For example, with a Z range of 50 µm and 16-bit
+images (= 65,536 gray levels):
+
+$digital vertical resolution = \frac{50}{65536} = 0.00076 µm = 0.76 nm$
+
 If anyone knows more about it, please [contribute](#how-to-contribute)!
 
 ## Relationship between optical and digital resolutions
