@@ -178,9 +178,9 @@ The digital vertical resolution of a 2.5D image acquired from a confocal microsc
 In short, the focal distance is constant for a given objective, so when the microscope's objective moves up and down, different points of the sample are in focus. Each point (pixel) on each slice records the intensity of the signal (called axial response) at that location (X+Y from stage coordinates and Z from the slice's height). The intensity increases when the focal plane gets closer to the point on the sample and decreases again when the focal plane moves further away from the point on the sample. The curve of the axial response (intensity) vs. height of the slice therefore has a maximum that can be mathematically computed [see fig. 11.6 in @artigas2011] and that do not necessarily fall on the height of a given slice. This maximum is the value used for the height of the given pixel. Repeat the process for all pixels, and you get a 2.5D maximum instensity map, from which a height map can be calculated. This height map has a digital vertical resolution better than what the mecanics (drives or piezo) can achieve.
 
 Unfortunately, I do not know how for sure to calculate the digital vertical resolution of a z-stack. But based on discussions with [Antony Borel](https://hnhp.mnhn.fr/fr/annuaire/antony-borel-6944), it seems that, at least in some cases (Olympus LEXT and Zeiss LSM, so maybe for all laser-scanning confocal microscopes?), it is calculated based on the number of gray levels in the maximum intensity map. The digital vertical resolution would be the acquired Z range divided by the number of gray levels in the image.
-For example, with a Z range of 50 µm and 16-bit images (= 65,536 gray levels):
+For example, with a Z range of 50 µm (= 50,000 nm) and 16-bit images (= 65,536 gray levels):
 
-$digital vertical resolution = \frac{50}{65536} = 0.00076 µm = 0.76 nm$
+$digital \ vertical \ resolution = \frac{50000}{65536} = 0.76 nm$
 
 If anyone knows more about it, please [contribute](#how-to-contribute)!
 

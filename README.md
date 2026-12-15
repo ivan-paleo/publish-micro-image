@@ -1,6 +1,6 @@
 # publish-micro-image
 Ivan Calandra
-, 2026-12-15, 13:50:05
+, 2026-12-15, 13:52:58
 
 - [Introduction](#introduction)
 - [Scale of observation](#scale-of-observation)
@@ -435,10 +435,10 @@ that, at least in some cases (Olympus LEXT and Zeiss LSM, so maybe for
 all laser-scanning confocal microscopes?), it is calculated based on the
 number of gray levels in the maximum intensity map. The digital vertical
 resolution would be the acquired Z range divided by the number of gray
-levels in the image. For example, with a Z range of 50 µm and 16-bit
-images (= 65,536 gray levels):
+levels in the image. For example, with a Z range of 50 µm (= 50,000 nm)
+and 16-bit images (= 65,536 gray levels):
 
-$digital vertical resolution = \frac{50}{65536} = 0.00076 µm = 0.76 nm$
+$digital \ vertical \ resolution = \frac{50000}{65536} = 0.76 nm$
 
 If anyone knows more about it, please [contribute](#how-to-contribute)!
 
